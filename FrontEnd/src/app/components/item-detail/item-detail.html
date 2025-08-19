@@ -1,0 +1,22 @@
+<div *ngIf="item$ | async as item; else loading" class="container">
+  <a routerLink="/items" class="back-link">&larr; Back to List</a>
+  <div class="detail-card">
+    <img [src]="item.image_url" [alt]="item.name" [title]="item.name">
+    <div class="info">
+      <h1>{{ item.name }}</h1>
+      <p><strong>ID:</strong> {{ item.id }}</p>
+      <p><strong>Altura:</strong> {{ item.height / 10 }} m</p>
+      <p><strong>Peso:</strong> {{ item.weight / 10 }} kg</p>
+      <div class="types">
+        <strong>Tipo:</strong>
+        <span *ngFor="let typeInfo of item.types" class="type-badge {{ typeInfo.type.name }}">
+          {{ typeInfo.type.name }}
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p>Cargando detalles del Pokémon...</p>
+</ng-template>

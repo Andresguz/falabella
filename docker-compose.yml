@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:13-alpine
+    container_name: falabella_db
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: falabella_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./Backend
+    container_name: falabella_backend
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "4000:3000"
+    environment:
+      DATABASE_URL: postgres://user:password@db:5432/falabella_db
+      PORT: 3000
+    volumes:
+      - ./Backend/src:/usr/src/app/src
+    command: npm run dev
+
+volumes:
+  postgres_data:

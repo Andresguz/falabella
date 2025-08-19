@@ -1,0 +1,14 @@
+<div class="container">
+  <h1>Lista de Pokémones</h1>
+  <div *ngIf="items$ | async as items; else loading" class="item-grid">
+    <a *ngFor="let item of items" [routerLink]="['/item', item.id]" class="item-card">
+      <img [src]="item.image_url" [alt]="item.name" [title]="item.name" >
+      <h3>{{ item.name }}</h3>
+    </a>
+  </div>
+</div>
+
+<ng-template #loading>
+  <p>Loading Pokémon...</p>
+</ng-template>
+

@@ -1,0 +1,62 @@
+:host {
+  display: block;
+  padding: 2rem;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: #2552b9;
+  text-decoration: none;
+  font-weight: bold;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.detail-card {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+  img {
+    max-width: 250px;
+    height: auto;
+    border-radius: 8px;
+  }
+
+  .info {
+    h1 {
+      margin: 0 0 1rem 0;
+      font-size: 2.5rem;
+      text-transform: capitalize;
+    }
+
+    p {
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+      word-break: break-all;
+    }
+
+    a {
+      color: #2552b9;
+    }
+  }
+}
+
+ng-template p {
+  font-size: 1.2rem;
+  color: #666;
+  text-align: center;
+}
